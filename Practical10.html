@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Guessing Game</title>
+    <style>
+        /* Basic CSS styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            text-align: center;
+            margin-top: 80px;
+            background: linear-gradient(135deg, #faf5ff, #fdf4ff);
+            color: #1e293b;
+        }
+
+        h2 {
+            color: #7c3aed;
+            letter-spacing: 1.5px;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 15px;
+            border-radius: 8px;
+            border: 1px solid #d8b4fe;
+            outline: none;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);
+        }
+
+        input:focus {
+            border-color: #8b5cf6;
+        }
+
+        button {
+            padding: 10px 18px;
+            font-size: 15px;
+            margin-left: 8px;
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(109, 40, 217, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #7c3aed, #5b21b6);
+            transform: translateY(-2px);
+        }
+
+        #result {
+            margin-top: 25px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #5b21b6;
+        }
+    </style>
+
+</head>
+<body>
+    <h2>Number Guessing Game</h2>
+    <p>Guess the secret number between 1 and 100</p>
+    <input type="number" id="guessInput" placeholder="Enter your guess">
+    <button onclick="checkGuess()">Guess</button>
+
+    <p id="result"></p>
+
+    <script>
+
+        let secretNumber = Math.floor(Math.random() * 100) + 1;
+
+        function checkGuess() {
+            let guess = parseInt(document.getElementById("guessInput").value);
+            let result = "";
+
+            if (guess > secretNumber) {
+                result = "Too high! Try a lower number.";
+            } else if (guess < secretNumber) {
+                result = "Too low! Try a higher number.";
+            } else {
+                result = " Correct! The secret number was " + secretNumber;
+            }
+
+            document.getElementById("result").innerText = result;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leap Year Checker</title>
+    <style>
+        /* Basic CSS styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            text-align: center;
+            margin-top: 80px;
+            background: linear-gradient(135deg, #f1f5f9, #e0e7ff);
+            color: #0f172a;
+        }
+
+        h2 {
+            color: #2563eb;
+            letter-spacing: 2px;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 15px;
+            border-radius: 8px;
+            border: 1px solid #93c5fd;
+            outline: none;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+        }
+
+        input:focus {
+            border-color: #3b82f6;
+        }
+
+        button {
+            padding: 10px 18px;
+            font-size: 15px;
+            margin-left: 8px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(29, 78, 216, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            transform: translateY(-2px);
+        }
+
+        #result {
+            margin-top: 25px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #1e40af;
+        }
+    </style>
+
+</head>
+<body>
+    <h2>Checking Leap Year</h2>
+    <input type="number" id="yearInput" placeholder="Enter a year">
+    <button onclick="checkLeapYear()">Check</button>
+
+    <p id="result"></p>
+
+    <script>
+        function checkLeapYear() {
+            let year = parseInt(document.getElementById("yearInput").value);
+            let result;
+
+            // Divisible by 4 AND (not divisible by 100 OR divisible by 400)
+            if ((year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0)) {
+                result = year + " is a Leap Year.";
+            } else {
+                result = year + " is NOT a Leap Year.";
+            }
+
+            document.getElementById("result").innerText = result;
+        }
+    </script>
+</body>
+</html>

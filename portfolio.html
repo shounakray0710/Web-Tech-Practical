@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shounak Ray | Portfolio</title>
+<style>
+  /* Reset & base */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #2a2a72, #009ffd);
+    color: #f0f0f0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+  a {
+    color: #00d4ff;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+
+  /* Container */
+  .container {
+    max-width: 900px;
+    width: 100%;
+    background: rgba(255 255 255 / 0.1);
+    border-radius: 15px;
+    padding: 30px 40px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 8px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+  }
+  header p {
+    font-size: 1rem;
+    color: #aad8f7;
+    margin: 0;
+  }
+
+  /* Profile Section */
+  .profile {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+  }
+  .profile img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #00d4ff;
+    box-shadow: 0 5px 15px rgba(0,212,255,0.6);
+  }
+  .profile-text {
+    flex: 1;
+    min-width: 250px;
+  }
+  .profile-text h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-weight: 700;
+    font-size: 1.8rem;
+  }
+  .profile-text p {
+    line-height: 1.5;
+    color: #c0e8ff;
+    font-size: 1rem;
+  }
+  .profile-text strong {
+    display: block;
+    margin-top: 15px;
+    font-size: 1.1rem;
+    color: #00d4ff;
+  }
+
+  /* Skills Section */
+  section.skills {
+    margin-bottom: 50px;
+  }
+  section.skills h3 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #00d4ff;
+    display: inline-block;
+    padding-bottom: 5px;
+  }
+  .skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+  }
+  .skill-card {
+    background: rgba(255 255 255 / 0.15);
+    width: 120px;
+    height: 120px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,212,255,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #00d4ff;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: default;
+    transition: transform 0.3s ease;
+  }
+  .skill-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0,212,255,0.7);
+  }
+  .skill-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+  }
+
+  /* Certificates Section */
+  section.certificates {
+    margin-bottom: 50px;
+  }
+  section.certificates h3 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #00d4ff;
+    display: inline-block;
+    padding-bottom: 5px;
+  }
+  .cert-list {
+    list-style: none;
+    padding-left: 0;
+    max-width: 600px;
+    margin: auto;
+  }
+  .cert-list li {
+    background: rgba(255 255 255 / 0.1);
+    margin-bottom: 15px;
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    color: #aad8f7;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  }
+
+  /* Socials Section */
+  section.socials {
+    margin-bottom: 50px;
+    text-align: center;
+  }
+  section.socials h3 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #00d4ff;
+    display: inline-block;
+    padding-bottom: 5px;
+  }
+  .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+  }
+  .social-links a {
+    color: #00d4ff;
+    font-size: 2.8rem;
+    transition: color 0.3s ease;
+  }
+  .social-links a:hover {
+    color: #aad8f7;
+  }
+
+  /* Contact Section */
+  section.contact {
+    max-width: 600px;
+    margin: auto;
+  }
+  section.contact h3 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #00d4ff;
+    display: inline-block;
+    padding-bottom: 5px;
+    text-align: center;
+  }
+  form.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  form.contact-form input,
+  form.contact-form textarea {
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: none;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: none;
+  }
+  form.contact-form input:focus,
+  form.contact-form textarea:focus {
+    outline: 2px solid #00d4ff;
+    background: rgba(0,212,255,0.1);
+  }
+  form.contact-form button {
+    background: #00d4ff;
+    border: none;
+    padding: 12px 20px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  form.contact-form button:hover {
+    background: #0099cc;
+  }
+  .contact-info {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 1.1rem;
+    color: #aad8f7;
+  }
+  .contact-info div {
+    margin-bottom: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .contact-info div:hover {
+    color: #00d4ff;
+  }
+  .copy-icon {
+    font-size: 1.3rem;
+    user-select: none;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .profile {
+      flex-direction: column;
+      align-items: center;
+    }
+    .profile-text {
+      text-align: center;
+    }
+    .skills-list {
+      justify-content: center;
+    }
+  }
+
+  /* Icons from Font Awesome (custom) */
+  /* We'll embed a minimal inline SVG icons below in JS */
+</style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Shounak Ray</h1>
+      <p>Phone: 9893878864 | Email: <a href="mailto:shounakray0710@gmail.com">shounakray0710@gmail.com</a></p>
+    </header>
+
+    <section class="profile" aria-label="Profile">
+      <img src="https://avatars.dicebear.com/api/avataaars/shounakray.svg?background=%23002639" alt="Profile picture of Shounak Ray" />
+      <div class="profile-text">
+        <h2>About Me</h2>
+        <p>Hello! I’m Shounak Ray, currently pursuing B.Tech in Computer Science & Engineering with specialization in Artificial Intelligence and Machine Learning at Rungta International Skills University. I am passionate about developing efficient and innovative solutions using modern technologies, with a keen interest in AI, web development, and programming.</p>
+        <strong>Course:</strong> B.Tech – CSE (AI & ML), Rungta International Skills University
+      </div>
+    </section>
+
+    <section class="skills" aria-label="Skills">
+      <h3>Skills</h3>
+      <div class="skills-list">
+        <div class="skill-card" title="HTML">
+          <div class="skill-icon" aria-hidden="true">🌐</div>
+          HTML
+        </div>
+        <div class="skill-card" title="CSS">
+          <div class="skill-icon" aria-hidden="true">🎨</div>
+          CSS
+        </div>
+        <div class="skill-card" title="JavaScript">
+          <div class="skill-icon" aria-hidden="true">⚙️</div>
+          JavaScript
+        </div>
+        <div class="skill-card" title="C">
+          <div class="skill-icon" aria-hidden="true">💻</div>
+          C
+        </div>
+        <div class="skill-card" title="Python">
+          <div class="skill-icon" aria-hidden="true">🐍</div>
+          Python
+        </div>
+      </div>
+    </section>
+
+    <section class="certificates" aria-label="Certificates">
+      <h3>Certificates</h3>
+      <ul class="cert-list">
+        <li>Web Development Fundamentals (HTML, CSS, JavaScript) – Coursera</li>
+        <li>Web Development Fundamentals (HTML, CSS, JavaScript) – IBM</li>
+        <li>Programming with C – Coursera</li>
+        <li>Programming with C – IBM</li>
+      </ul>
+    </section>
+
+    <section class="socials" aria-label="Social Media Links">
+      <h3>Connect with Me</h3>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/shounak-ray-257812389" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg width="32" height="32" fill="#00d4ff" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 0h-14c-2.761 0-5 2.238-5 5v14c0 2.762 2.239 5 5 5h14c2.762 0 5-2.238 5-5v-14c0-2.762-2.238-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.27c-.966 0-1.75-.784-1.75-1.75s.784-1.75 1.75-1.75 1.75.784 1.75 1.75-.783 1.75-1.75 1.75zm13.5 11.27h-3v-5.6c0-1.337-1.027-2.367-2.365-2.367-1.339 0-2.365 1.03-2.365 2.367v5.6h-3v-10h3v1.41c.805-1.187 2.1-1.875 3.5-1.875 2.485 0 4.5 2.015 4.5 4.5v5.965z"/>
+          </svg>
+        </a>
+        <a href="https://github.com/shounakray0710" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="32" height="32" fill="#00d4ff" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 0c-6.627 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.727-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.083-.729.083-.729 1.205.085 1.839 1.238 1.839 1.238 1.07 1.834 2.807 1.304 3.492.997.108-.776.418-1.305.762-1.605-2.665-.304-5.466-1.334-5.466-5.933 0-1.31.468-2.382 1.235-3.222-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.957-.266 1.984-.399 3.005-.404 1.02.005 2.047.138 3.006.404 2.29-1.552 3.296-1.23 3.296-1.23.654 1.653.243 2.873.12 3.176.77.84 1.234 1.913 1.234 3.222 0 4.61-2.804 5.625-5.475 5.922.43.37.813 1.1.813 2.222v3.293c0 .32.216.694.825.576 4.765-1.588 8.2-6.084 8.2-11.386 0-6.627-5.373-12-12-12z"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="contact" aria-label="Contact Me">
+      <h3>Contact Me</h3>
+      <form class="contact-form" id="contactForm" onsubmit="return handleSubmit(event)" novalidate>
+        <input type="text" id="name" name="name" placeholder="Your Name" required aria-required="true" />
+        <input type="email" id="email" name="email" placeholder="Your Email" required aria-required="true" />
+        <textarea id="message" name="message" rows="5" placeholder="Feel free to reach out for collaboration or queries!" required aria-required="true"></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+
+      <div class="contact-info" aria-live="polite" aria-atomic="true">
+        <div id="phone" tabindex="0" role="button" aria-label="Copy phone number to clipboard" onclick="copyToClipboard('phone', '9893878864')" onkeypress="if(event.key==='Enter'){copyToClipboard('phone', '9893878864')}">
+          📞 9893878864 <span class="copy-icon" aria-hidden="true">📋</span>
+        </div>
+        <div id="emailCopy" tabindex="0" role="button" aria-label="Copy email address to clipboard" onclick="copyToClipboard('emailCopy', 'shounakray0710@gmail.com')" onkeypress="if(event.key==='Enter'){copyToClipboard('emailCopy', 'shounakray0710@gmail.com')}">
+          ✉️ shounakray0710@gmail.com <span class="copy-icon" aria-hidden="true">📋</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+<script>
+  // Copy to clipboard function with accessible alert
+  function copyToClipboard(id, text) {
+    navigator.clipboard.writeText(text).then(() => {
+      const elem = document.getElementById(id);
+      const originalText = elem.innerHTML;
+      elem.innerHTML = '✅ Copied!';
+      setTimeout(() => {
+        elem.innerHTML = originalText;
+      }, 1500);
+    }).catch(() => {
+      alert('Copy failed! Please copy manually.');
+    });
+  }
+
+  // Simple form submit handler (no backend)
+  function handleSubmit(event) {
+    event.preventDefault();
+    const name = event.target.name.value.trim();
+    const email = event.target.email.value.trim();
+    const message = event.target.message.value.trim();
+
+    if(!name || !email || !message) {
+      alert('Please fill all fields.');
+      return false;
+    }
+    // Basic email validation
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!emailPattern.test(email)) {
+      alert('Please enter a valid email.');
+      return false;
+    }
+    alert(`Thanks, ${name}! Your message has been sent.`);
+    event.target.reset();
+    return false;
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ticket Price Calculator</title>
+    <style>
+        /* Basic CSS styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            text-align: center;
+            margin-top: 70px;
+            background: linear-gradient(135deg, #eef2ff, #f8fafc);
+            color: #1e293b;
+        }
+
+        h2 {
+            color: #7c3aed;
+            letter-spacing: 1px;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 15px;
+            border: 1px solid #c4b5fd;
+            border-radius: 10px;
+            outline: none;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.15);
+        }
+
+        input:focus {
+            border-color: #8b5cf6;
+        }
+
+        button {
+            padding: 10px 18px;
+            font-size: 15px;
+            margin-left: 8px;
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(109, 40, 217, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #7c3aed, #5b21b6);
+            transform: translateY(-2px);
+        }
+
+        #result {
+            margin-top: 25px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #15803d;
+        }
+    </style>
+
+</head>
+<body>
+    <h2>Ticket Price Calculator</h2>
+    <input type="number" id="ageInput" placeholder="Enter your age">
+    <button onclick="calculatePrice()">Check Price</button>
+
+    <p id="result"></p>
+
+    <script>
+        function calculatePrice() {
+            let age = parseInt(document.getElementById("ageInput").value);
+            let price;
+
+            if (age < 12) {
+                price = 5;
+            } else if (age < 18) {
+                price = 10;
+            } else if (age < 60) {
+                price = 20;
+            } else {
+                price = 15;
+            }
+
+            document.getElementById("result").innerText = 
+                "Age: " + age + " → Ticket Price: $" + price;
+        }
+    </script>
+</body>
+</html>

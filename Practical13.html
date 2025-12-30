@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>FizzBuzz</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      margin: 40px;
+      background: linear-gradient(135deg, #f8fafc, #eef2ff);
+      color: #1f2937;
+    }
+
+    h2 {
+      margin-bottom: 14px;
+      color: #2563eb;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      border: none;
+      padding: 18px;
+      width: 320px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .result {
+      margin: 6px 0;
+      padding: 8px;
+      border-radius: 8px;
+      background: #eff6ff;
+      font-weight: 500;
+      color: #1e40af;
+    }
+  </style>
+
+</head>
+<body>
+  <h2>FizzBuzz from 1 to 100</h2>
+  <div class="container" id="output"></div>
+
+  <script>
+    let outputText = "";
+
+    for (let i = 1; i <= 100; i++) {
+      if (i % 3 === 0 && i % 5 === 0) {
+        outputText += "<div class='result'>FizzBuzz</div>";
+      } else if (i % 3 === 0) {
+        outputText += "<div class='result'>Fizz</div>";
+      } else if (i % 5 === 0) {
+        outputText += "<div class='result'>Buzz</div>";
+      } else {
+        outputText += "<div class='result'>" + i + "</div>";
+      }
+    }
+
+    document.getElementById("output").innerHTML = outputText;
+  </script>
+</body>
+</html>

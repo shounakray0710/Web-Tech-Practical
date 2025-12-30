@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Discount Calculator</title>
+    <style>
+        /* Basic CSS styling */
+        body {
+            font-family: 'Segoe UI', Geneva, sans-serif;
+            text-align: center;
+            margin-top: 70px;
+            background: linear-gradient(135deg, #ecfeff, #fefce8);
+            color: #1f2937;
+        }
+
+        h2 {
+            color: #0f766e;
+            letter-spacing: 1.5px;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 15px;
+            border-radius: 6px;
+            border: 1px solid #5eead4;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #14b8a6;
+        }
+
+        button {
+            padding: 10px 18px;
+            font-size: 15px;
+            margin-left: 8px;
+            background: linear-gradient(135deg, #14b8a6, #0f766e);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(15, 118, 110, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #0d9488, #115e59);
+            transform: translateY(-2px);
+        }
+
+        #result {
+            margin-top: 25px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #115e59;
+        }
+    </style>
+
+</head>
+<body>
+    <h2>Calculating Discount</h2>
+    <input type="number" id="amountInput" placeholder="Enter purchase amount">
+    <button onclick="calculateDiscount()">Calculate Discount</button>
+
+    <p id="result"></p>
+
+    <script>
+        function calculateDiscount() {
+            let amount = parseFloat(document.getElementById("amountInput").value);
+            let discount;
+
+            if (amount >= 100) {
+                discount = 20;
+            } else if (amount >= 50) {
+                discount = 10;
+            } else {
+                discount = 0;
+            }
+
+            document.getElementById("result").innerText = 
+                "Purchase Amount: $" + amount + " → Discount: $" + discount;
+        }
+    </script>
+</body>
+</html>

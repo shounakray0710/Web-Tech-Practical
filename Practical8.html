@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Greeting The User Based on Time</title>
+    <style>
+        /* Basic CSS styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            text-align: center;
+            margin-top: 120px;
+            background: linear-gradient(135deg, #f0f9ff, #ecfeff);
+            color: #0f172a;
+        }
+
+        h2 {
+            color: #0ea5e9;
+            letter-spacing: 2px;
+        }
+
+        #greeting {
+            margin-top: 30px;
+            font-size: 26px;
+            font-weight: 600;
+            color: #0369a1;
+            text-shadow: 0 4px 10px rgba(14, 165, 233, 0.25);
+        }
+    </style>
+
+</head>
+<body>
+    <h2>Greetings</h2>
+    <p id="greeting"></p>
+
+    <script>
+        function greetUser() {
+            let now = new Date();
+            let hour = now.getHours();
+            let greetingText = "";
+
+            if (hour < 12) {
+                greetingText = "Good Morning!";
+            } else if (hour < 18) {
+                greetingText = "Good Afternoon!";
+            } else {
+                greetingText = "Good Evening!";
+            }
+
+            document.getElementById("greeting").innerText = greetingText;
+        }
+
+        // Run greeting when page loads
+        greetUser();
+    </script>
+</body>
+</html>
